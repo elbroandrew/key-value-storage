@@ -6,15 +6,11 @@
 int main(void) {
     
     
+    char *h = "hello"; //строковый литерал, нельзя менять h[0] = 'H' и лучше писать 'const char *h'
+    char buf[6] = "hello";  //массив символов, можно менять buf[0] = 'H'
+    buf[0] = 'H';
 
-    int arr[ROW][COL] = { {1, 2, 3}, {4}};
-
-    int  (*p)[COL] = arr[1];  //указатель на вторую строку 
-    for (int i = 0; i < ROW; i++)
-    {
-        printf("%d ", arr[i]);
-    }
-
+    printf("%s", buf);
     
     return 0;    
 }
