@@ -7,9 +7,15 @@ int main(void) {
     
     char buf[6] = "hello"; 
    
-    // scanf("%5s", buf);
+    int max_len = sizeof(buf), i = 0;
+    char *ptr = buf, ch;
 
-    fgets(buf, sizeof(buf), stdin);  // предпочтительнее, чем gets. Забыть про gets вообще.
+    while ((ch = getchar()) != '\n' && ch != EOF && i < max_len - 1) {
+        ptr[i++] = ch;
+    }
+
+    ptr[i] = '\0';
+    
     
     
     puts(buf);
