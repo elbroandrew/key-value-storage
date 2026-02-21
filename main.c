@@ -1,18 +1,29 @@
 #include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
 
+enum colors {
+    red = 255,
+    green = 100,
+    blue = 55
+};
 
 int main(void) {
     
-    
-    
-    int a = atoi("123");
-    double b = atof("23");
-    
-    printf("%d %f", a, b);
+    enum colors color;
 
-       
+    switch (color)
+    {
+    case red:
+        printf("red color");
+        break;
+    case blue:
+        printf("blue");
+        break;
+    case green:
+        printf("green");
+        break;
+    default:
+        break;
+    }
     
 
     return 0;    
