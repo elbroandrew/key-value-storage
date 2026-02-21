@@ -1,18 +1,18 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 
 int main(void) {
     
     
     
-    int var = -123;
-    char str_var[10];
-
-    sprintf(str_var, "%d", var);
-
-    puts(str_var);  // получили -123 в виде строки
+    int a = atoi("123");
+    double b = atof("23");
     
+    printf("%d %f", a, b);
+
+       
     
 
     return 0;    
