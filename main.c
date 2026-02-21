@@ -1,24 +1,20 @@
 #include <stdio.h>
-
+#include <string.h>
 
 
 int main(void) {
     
     
-    char buf[6] = "hello"; 
-   
-    int max_len = sizeof(buf), i = 0;
-    char *ptr = buf, ch;
+    
+    const char *strings[] = { "hello", "world", "hi", "hey"};
 
-    while ((ch = getchar()) != '\n' && ch != EOF && i < max_len - 1) {
-        ptr[i++] = ch;
+    for (int i = 0; i < sizeof(strings) / sizeof(strings[0]); i++)  //тоже что sizeof(strings) / sizeof(*strings)
+    {
+        if(strncmp(strings[i], "he", 2) == 0){
+            puts(strings[i]);  // "hello"  "hey"
+        }
     }
-
-    ptr[i] = '\0';
     
-    
-    
-    puts(buf);
     
 
     return 0;    
