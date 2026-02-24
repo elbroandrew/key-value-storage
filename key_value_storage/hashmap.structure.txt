@@ -1,0 +1,15 @@
+HashTable
+[ buckets ] --+
+[ size: 3 ]   |
+              v
+          Array of Pointers (Node*)
+          +-----------+-----------+-----------+
+ index:   |     0     |     1     |     2     |
+          +-----------+-----------+-----------+
+ content: |  [NULL]   | [addr_A]  |  [NULL]   |
+                        |
+                        v
+                      Node A
+                      [key  ] -> "username"
+                      [value] -> "admin"
+                      [next ] -> [NULL]
