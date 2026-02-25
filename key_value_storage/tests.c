@@ -5,8 +5,10 @@
 
 void test_hash_consistency() {
     char *key = "test_key";
-    assert(hash(key) == hash(key));
-    printf("Test Hash Consistency: PASSED\n");
+    unsigned long val = hash(key);
+    unsigned long expected_result = hash(key);
+    assert(val == expected_result);
+    printf("Test Hash Consistency: PASSED. {value = %ld, expected_result = %ld}\n", val, expected_result);
 }
 
 void test_hash_different_keys() {
