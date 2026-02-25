@@ -25,11 +25,10 @@ void test_hash_sensitivity() {
 
 void test_hash_empty_string() {
     unsigned long h = hash("");
-    assert(h == 5381); // для алгоритма djb2  (!)
+    assert(h == HASH); // для алгоритма djb2  (!)
     printf("Test Hash Empty String: PASSED\n");
 }
 
-/* TODO: add long strings that can cause overflow */
 
 void run_test() {
     test_hash_consistency();

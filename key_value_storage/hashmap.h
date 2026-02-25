@@ -15,4 +15,3 @@ typedef struct HashTable_s {
 } HashTable;
 
 unsigned long hash(const char *key);
-unsigned long updated_hash(unsigned long current_hash, const char *key, size_t buf_size);
