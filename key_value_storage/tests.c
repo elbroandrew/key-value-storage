@@ -8,7 +8,7 @@ void test_hash_consistency() {
     unsigned long val = hash(key);
     unsigned long expected_result = hash(key);
     assert(val == expected_result);
-    printf("Test Hash Consistency: PASSED. {value = %ld, expected_result = %ld}\n", val, expected_result);
+    printf("Test Hash Consistency: PASSED. {value = %lu, expected_result = %lu}\n", val, expected_result);
 }
 
 void test_hash_different_keys() {

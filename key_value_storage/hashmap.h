@@ -1,4 +1,7 @@
+#include <stdlib.h>
 
+
+#define HASH 5381
 
 typedef struct Node_s {
     char *key;
@@ -11,4 +14,5 @@ typedef struct HashTable_s {
     int size;
 } HashTable;
 
-unsigned long hash(char *key);
+unsigned long hash(const char *key);
+unsigned long updated_hash(unsigned long current_hash, const char *key, size_t buf_size);
