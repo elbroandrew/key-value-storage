@@ -10,3 +10,5 @@ typedef struct HashTable_s {
     Node **buckets;
     int size;
 } HashTable;
+
+unsigned long hash(char *key);

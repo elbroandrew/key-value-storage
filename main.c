@@ -14,3 +14,5 @@ int main(void) {
     
     return 0;    
 }
+
+unsigned long hash(char *key);

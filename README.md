@@ -16,3 +16,11 @@ cppcheck:
 valgrind:
 
 `valgrind --leak-check=full --track-origins=yes .\a.exe`
+
+run tests:
+
+- open MSYS2 MINGW64 terminal
+
+- `cd /c/User/..../key_value_storage`
+
+- `mingw32-make test`
