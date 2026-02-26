@@ -19,33 +19,39 @@ unsigned long hash_djb2(const char *key) {
 
 
 HashMap *hm_create_with_capacity(size_t capacity) {
+    
+    if(capacity <= 0) return NULL;
 
     HashMap *hm = malloc(sizeof(HashMap));
-    if (!hm){
-        return NULL;
-    }
+    if (!hm) return NULL;
     hm->buckets = calloc(capacity, sizeof(Node*));
-    if(!hm->buckets) {
+    if(!hm->buckets){
+        free(hm);
         return NULL;
-    }
+    }    
     hm->capacity = capacity;
     hm->len = 0;
 
+    return hm;
 };
 
 HashMap *hm_create() {
-    HashMap *hm = malloc(sizeof(HashMap));
-    hm->buckets = calloc(16, sizeof(Node*));
-    hm->capacity = 16;
-    hm->len = 0; 
+    return hm_create_with_capacity(16);
 };
 
 void hm_destroy(HashMap *hm) {
     for (size_t i = 0; i < hm->capacity; i++) {
-        if(hm->buckets[i]){
-            free(hm->buckets[i]); 
+        Node *cur_node = hm->buckets[i];
+        Node *next;
+        while (cur_node != NULL)
+        {
+            next = cur_node->next;
+            free(cur_node->key); // if strdup
+            free(cur_node);
+            cur_node = next;
         }
     }
+    free(hm->buckets);        
     free(hm);
 };
 
