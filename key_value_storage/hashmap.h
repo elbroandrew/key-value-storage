@@ -1,7 +1,10 @@
 #include <stdlib.h>
-
+#ifndef HASHMAP_H
+#define HASHMAP_H
 
 #define HASH 5381
+
+
 
 typedef struct Node_s {
     char *key;
@@ -9,9 +12,25 @@ typedef struct Node_s {
     struct Node_s *next;
 } Node;
 
-typedef struct HashTable_s {
-    Node **buckets;
-    int size;
-} HashTable;
 
-unsigned long hash(const char *key);
+
+typedef struct HashMap_s {
+    Node **buckets;
+    size_t len;
+    size_t capacity;
+} HashMap;
+
+
+
+unsigned long hash_djb2(const char *key);
+
+
+HashMap *hm_create_with_capacity(size_t capacity);
+HashMap *hm_create();
+
+
+void hm_destroy(HashMap *hm);
+
+
+
+#endif

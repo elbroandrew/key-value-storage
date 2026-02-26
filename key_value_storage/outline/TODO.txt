@@ -1,0 +1,9 @@
+1. Сделать вариант таблицы с Open Addressing и флаг DELETED вместо Chaining. Вариант 3 как в Го новая мапа.
+2. Вариант c хеш FNV-1a
+3.  hm_create() с дефолтной ёмкостью (например, 16 или 64),
+    hm_create_with_capacity(size_t initial_capacity) — если пользователь заранее знает примерное кол-во элементов.
+    ht_create() внутри просто вызывает ht_create_with_capacity(DEFAULT_CAPACITY);
+
+
+
+
