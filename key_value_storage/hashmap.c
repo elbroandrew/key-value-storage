@@ -21,7 +21,13 @@ unsigned long hash_djb2(const char *key) {
 HashMap *hm_create_with_capacity(size_t capacity) {
 
     HashMap *hm = malloc(sizeof(HashMap));
+    if (!hm){
+        return NULL;
+    }
     hm->buckets = calloc(capacity, sizeof(Node*));
+    if(!hm->buckets) {
+        return NULL;
+    }
     hm->capacity = capacity;
     hm->len = 0;
 
@@ -34,5 +40,13 @@ HashMap *hm_create() {
     hm->len = 0; 
 };
 
+void hm_destroy(HashMap *hm) {
+    for (size_t i = 0; i < hm->capacity; i++) {
+        if(hm->buckets[i]){
+            free(hm->buckets[i]); 
+        }
+    }
+    free(hm);
+};
 
 
