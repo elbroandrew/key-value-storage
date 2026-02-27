@@ -75,9 +75,43 @@ void hm_insert(HashMap *hm, const char *key, const char *value) {
     new_node->next = hm->buckets[index]; // вставляем в начало
     hm->buckets[index] = new_node;
     hm->len++;
-}
+
+    if (load_factor(hm->len, hm->capacity) > HM_MAX_LOAD_FACTOR) {
+        if(hm_rehash(hm) != 0) {
+            return 1;
+        };
+    }
+};
 
 unsigned long get_index(const char *key, size_t capacity) {
     return hash_djb2(key) % capacity;
-}
+};
 
+double load_factor(size_t len, size_t capacity) {
+    return (double)len / capacity;
+};
+
+int hm_rehash(HashMap *hm) {
+    Node **old_buckets = hm->buckets;
+    size_t new_capacity = hm->capacity*2;
+    Node **new_buckets = calloc(new_capacity, sizeof(Node *));
+    if (!new_buckets) {
+        free(new_buckets);
+        return -1;
+    }
+    for (size_t i = 0; i < hm->capacity; i++) {
+        Node *cur_node = old_buckets[i];
+        while (cur_node != NULL) {
+            Node *next = cur_node->next;
+            size_t new_index = hash_djb2(cur_node->key) % new_capacity;
+            cur_node->next = new_buckets[new_index];
+            new_buckets[new_index] = cur_node;
+
+            cur_node = next;
+        }
+    }
+    hm->buckets = new_buckets;
+    hm->capacity = new_capacity;
+    free(old_buckets);
+    return 0;
+};

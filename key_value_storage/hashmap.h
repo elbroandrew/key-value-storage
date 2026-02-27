@@ -24,11 +24,12 @@ typedef struct HashMap_s {
 
 
 unsigned long hash_djb2(const char *key);
-
+unsigned long get_index(const char *key, size_t capacity);
+double load_factor(size_t len, size_t capacity);
 
 HashMap *hm_create_with_capacity(size_t capacity);
 HashMap *hm_create();
-
+int hm_rehash(HashMap *hm);
 
 void hm_destroy(HashMap *hm);
 
