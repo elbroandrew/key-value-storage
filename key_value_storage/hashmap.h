@@ -28,7 +28,7 @@ int parse_long(const char *value);
 
 HashMap *hm_create_with_capacity(size_t capacity);
 HashMap *hm_create();
-const char *hm_get(HashMap *hm, const char *key);
+const char *hm_get(const HashMap *hm, const char *key);
 int hm_insert(HashMap *hm, const char *key, const char *value);
 int hm_rehash(HashMap *hm);
 int hm_remove(HashMap *hm, const char *key);

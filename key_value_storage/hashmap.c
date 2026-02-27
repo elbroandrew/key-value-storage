@@ -40,6 +40,7 @@ HashMap *hm_create() {
 };
 
 void hm_destroy(HashMap *hm) {
+    if(!hm) return;
     for (size_t i = 0; i < hm->capacity; i++) {
         Node *cur_node = hm->buckets[i];
         Node *next;
@@ -89,11 +90,7 @@ int hm_insert(HashMap *hm, const char *key, const char *value) {
     hm->buckets[index] = new_node;
     hm->len++;
 
-    if (load_factor(hm->len, hm->capacity) > HM_MAX_LOAD_FACTOR) {
-        if(hm_rehash(hm) != 0) {
-            return -1; //rehash не удался, таблица осталась как есть, стала плотнее.
-        };
-    }
+    if (load_factor(hm->len, hm->capacity) > HM_MAX_LOAD_FACTOR) (void)hm_rehash(hm);  // rehash не удался, но элемент добавился, стала плотнее
 
     return 0;
 };
@@ -106,13 +103,13 @@ double load_factor(size_t len, size_t capacity) {
     return (double)len / capacity;
 };
 
-const char *hm_get(HashMap *hm, const char *key) {
+const char *hm_get(const HashMap *hm, const char *key) {
     unsigned long index = get_index(key, hm->capacity);
     Node *cur_node = hm->buckets[index];
     while (cur_node != NULL)
     {
         if(strcmp(cur_node->key, key) == 0) {
-            return &cur_node->value;
+            return cur_node->value;
         }
         cur_node = cur_node->next;
     }
@@ -151,7 +148,6 @@ int hm_rehash(HashMap *hm) {
     size_t new_capacity = hm->capacity*2;
     Node **new_buckets = calloc(new_capacity, sizeof(Node *));
     if (!new_buckets) {
-        free(new_buckets);
         return -1;
     }
     for (size_t i = 0; i < hm->capacity; i++) {
