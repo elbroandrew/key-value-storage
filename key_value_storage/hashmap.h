@@ -41,6 +41,7 @@ double load_factor(size_t len, size_t capacity);
 
 HashMap *hm_create_with_capacity(size_t capacity);
 HashMap *hm_create();
+Value hm_get(HashMap *hm, const char *key);
 int hm_insert(HashMap *hm, ValueType type,  const char *key,  const char *value);
 int hm_rehash(HashMap *hm);
 

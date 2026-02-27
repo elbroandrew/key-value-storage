@@ -1,5 +1,6 @@
 #include "hashmap.h"
-
+#include <errno.h>
+#include <limits.h>
 
 /* this is DJB2 hash alg implimentation */
 unsigned long hash_djb2(const char *key) {
@@ -76,7 +77,7 @@ int hm_insert(HashMap *hm, ValueType type,  const char *key,  const char *value)
     if (!new_node) return -1;
     new_node->key = strdup(key);
     if(!new_node->key) {
-        free(new_node);\
+        free(new_node);
         return -1;
     }
     new_node->value.raw = strdup(value);
@@ -106,13 +107,29 @@ double load_factor(size_t len, size_t capacity) {
     return (double)len / capacity;
 };
 
- hm_validate_type() {
+ValueType resolve_type(const char *value) {
+    
+    if(parse_long(value) == 0) return VAL_INT;
+    else if()
 
+
+};
+
+long parse_long(const char *value) {
+    char *endptr;
+    errno = 0;
+    long val = strtol(value, &endptr, 10);
+    
+    if(value == endptr) return -1; // не число
+    if((val == LONG_MAX || val == LONG_MIN) && errno == ERANGE) return -2; // переполнение
+    if(*endptr != '\0') return -3; // в строке есть лишние символы
+
+    return 0;
 }
 
-Value hm_get(HashMap *hm, char *key) { 
+Value hm_get(HashMap *hm, const char *key) {
 
-}
+};
 
 int hm_rehash(HashMap *hm) {
     Node **old_buckets = hm->buckets;
