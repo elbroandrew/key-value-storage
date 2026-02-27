@@ -1,6 +1,8 @@
 #include "hashmap.h"
 #include <errno.h>
 #include <limits.h>
+#include <math.h>
+
 
 /* this is DJB2 hash alg implimentation */
 unsigned long hash_djb2(const char *key) {
@@ -57,7 +59,8 @@ void hm_destroy(HashMap *hm) {
     free(hm);
 };
 
-int hm_insert(HashMap *hm, ValueType type,  const char *key,  const char *value) {
+int hm_insert(HashMap *hm, const char *key,  const char *value) {
+    ValueType type = resolve_type(value);
     unsigned long index = get_index(key, hm->capacity);
     Node *cur_node = hm->buckets[index];
     while (cur_node != NULL)
@@ -108,27 +111,45 @@ double load_factor(size_t len, size_t capacity) {
 };
 
 ValueType resolve_type(const char *value) {
+    ValueType type = VAL_STR;
+    if(parse_long(value) == 0) type = VAL_INT;
+    else if(parse_double(value) == 0) type = VAL_FLT;
     
-    if(parse_long(value) == 0) return VAL_INT;
-    else if()
-
-
+    return type;
 };
 
-long parse_long(const char *value) {
+int parse_long(const char *value) {
     char *endptr;
     errno = 0;
     long val = strtol(value, &endptr, 10);
     
     if(value == endptr) return -1; // не число
     if((val == LONG_MAX || val == LONG_MIN) && errno == ERANGE) return -2; // переполнение
+    while (*endptr != '\0' && isspace((unsigned char)*endptr)) {
+        endptr++;
+    }
     if(*endptr != '\0') return -3; // в строке есть лишние символы
 
     return 0;
 }
 
-Value hm_get(HashMap *hm, const char *key) {
+int parse_double(const char *value) {
+    char *endptr;
+    errno = 0;
+    double val = strtod(value, &endptr);
+    
+    if(value == endptr) return -1;
+    if((val == HUGE_VAL || val == -HUGE_VAL) && errno == ERANGE) return -2;
+    while (*endptr != '\0' && isspace((unsigned char)*endptr)) {
+        endptr++;
+    }
+    if(*endptr != '\0') return -3;
 
+    return 0;
+}
+
+Value *hm_get(HashMap *hm, const char *key) {
+    
 };
 
 int hm_rehash(HashMap *hm) {

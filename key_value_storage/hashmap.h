@@ -38,6 +38,9 @@ typedef struct {
 unsigned long hash_djb2(const char *key);
 unsigned long get_index(const char *key, size_t capacity);
 double load_factor(size_t len, size_t capacity);
+int parse_double(const char *value);
+int parse_long(const char *value);
+ValueType resolve_type(const char *value);
 
 HashMap *hm_create_with_capacity(size_t capacity);
 HashMap *hm_create();
@@ -46,6 +49,7 @@ int hm_insert(HashMap *hm, ValueType type,  const char *key,  const char *value)
 int hm_rehash(HashMap *hm);
 
 void hm_destroy(HashMap *hm);
+
 
 
 
