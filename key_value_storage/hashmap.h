@@ -3,6 +3,7 @@
 #define HASHMAP_H
 
 #define HASH 5381
+#define HM_MAX_LOAD_FACTOR 0.75
 
 
 

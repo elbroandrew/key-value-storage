@@ -46,7 +46,8 @@ void hm_destroy(HashMap *hm) {
         while (cur_node != NULL)
         {
             next = cur_node->next;
-            free(cur_node->key); // if strdup
+            free(cur_node->key); // т.к. strdup
+            free(cur_node->value); // т.к strdup так же, strdup делает malloc.
             free(cur_node);
             cur_node = next;
         }
@@ -58,28 +59,20 @@ void hm_destroy(HashMap *hm) {
 void hm_insert(HashMap *hm, const char *key, const char *value) {
     unsigned long index = get_index(key, hm->capacity);
     Node *cur_node = hm->buckets[index];
-    if(cur_node == NULL){
-        Node *new_node = malloc(sizeof(Node));
-        new_node->key = strdup(key);
-        new_node->value = value;
-        new_node->next = NULL;
-        hm->buckets[index] = new_node;
-        hm->len++;
-        return; 
-    }
     while (cur_node != NULL)
     {
         if(strcmp(cur_node->key, key) == 0) {
-            cur_node->value = value;
-            return; 
+            free(cur_node->value);
+            cur_node->value = strdup(value);
+            return;
         }
         cur_node = cur_node->next;
     }
 
     Node *new_node = malloc(sizeof(Node));
     new_node->key = strdup(key);
-    new_node->value = value;
-    new_node->next = hm->buckets[index]; // вствляем в начало
+    new_node->value = strdup(value);
+    new_node->next = hm->buckets[index]; // вставляем в начало
     hm->buckets[index] = new_node;
     hm->len++;
 }
