@@ -55,4 +55,36 @@ void hm_destroy(HashMap *hm) {
     free(hm);
 };
 
+void hm_insert(HashMap *hm, const char *key, const char *value) {
+    unsigned long index = get_index(key, hm->capacity);
+    Node *cur_node = hm->buckets[index];
+    if(cur_node == NULL){
+        Node *new_node = malloc(sizeof(Node));
+        new_node->key = strdup(key);
+        new_node->value = value;
+        new_node->next = NULL;
+        hm->buckets[index] = new_node;
+        hm->len++;
+        return; 
+    }
+    while (cur_node != NULL)
+    {
+        if(strcmp(cur_node->key, key) == 0) {
+            cur_node->value = value;
+            return; 
+        }
+        cur_node = cur_node->next;
+    }
+
+    Node *new_node = malloc(sizeof(Node));
+    new_node->key = strdup(key);
+    new_node->value = value;
+    new_node->next = hm->buckets[index]; // вствляем в начало
+    hm->buckets[index] = new_node;
+    hm->len++;
+}
+
+unsigned long get_index(const char *key, size_t capacity) {
+    return hash_djb2(key) % capacity;
+}
 
