@@ -46,8 +46,8 @@ void hm_destroy(HashMap *hm) {
         while (cur_node != NULL)
         {
             next = cur_node->next;
-            free(cur_node->key); // т.к. strdup
-            free(cur_node->value); // т.к strdup так же, strdup делает malloc.
+            free(cur_node->key); // т.к strdup делает malloc.
+            free(cur_node->value.raw); // т.к strdup делает malloc.
             free(cur_node);
             cur_node = next;
         }
@@ -56,31 +56,46 @@ void hm_destroy(HashMap *hm) {
     free(hm);
 };
 
-void hm_insert(HashMap *hm, const char *key, const char *value) {
+int hm_insert(HashMap *hm, ValueType type,  const char *key,  const char *value) {
     unsigned long index = get_index(key, hm->capacity);
     Node *cur_node = hm->buckets[index];
     while (cur_node != NULL)
     {
         if(strcmp(cur_node->key, key) == 0) {
-            free(cur_node->value);
-            cur_node->value = strdup(value);
-            return;
+            char *new_raw = strdup(value);
+            if(!new_raw) return -1;
+            free(cur_node->value.raw);
+            cur_node->value.raw = new_raw;
+            cur_node->value.type = type;
+            return 0;
         }
         cur_node = cur_node->next;
     }
 
     Node *new_node = malloc(sizeof(Node));
+    if (!new_node) return -1;
     new_node->key = strdup(key);
-    new_node->value = strdup(value);
+    if(!new_node->key) {
+        free(new_node);\
+        return -1;
+    }
+    new_node->value.raw = strdup(value);
+    if(!new_node->value.raw) {
+        free(new_node->key);
+        free(new_node);
+        return -1;
+    }
     new_node->next = hm->buckets[index]; // вставляем в начало
     hm->buckets[index] = new_node;
     hm->len++;
 
     if (load_factor(hm->len, hm->capacity) > HM_MAX_LOAD_FACTOR) {
         if(hm_rehash(hm) != 0) {
-            return 1;
+            return -1; //rehash не удался, таблица осталась как есть, стала плотнее.
         };
     }
+
+    return 0;
 };
 
 unsigned long get_index(const char *key, size_t capacity) {
@@ -90,6 +105,14 @@ unsigned long get_index(const char *key, size_t capacity) {
 double load_factor(size_t len, size_t capacity) {
     return (double)len / capacity;
 };
+
+ hm_validate_type() {
+
+}
+
+Value hm_get(HashMap *hm, char *key) { 
+
+}
 
 int hm_rehash(HashMap *hm) {
     Node **old_buckets = hm->buckets;

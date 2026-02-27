@@ -9,10 +9,9 @@
 
 typedef struct Node_s {
     char *key;
-    char *value;
+    Value value;
     struct Node_s *next;
 } Node;
-
 
 
 typedef struct HashMap_s {
@@ -22,6 +21,19 @@ typedef struct HashMap_s {
 } HashMap;
 
 
+typedef enum {
+    VAL_INT,
+    VAL_FLT,
+    VAL_STR
+} ValueType;
+
+
+typedef struct {
+    ValueType type;
+    char *raw;
+} Value;
+
+
 
 unsigned long hash_djb2(const char *key);
 unsigned long get_index(const char *key, size_t capacity);
@@ -29,6 +41,7 @@ double load_factor(size_t len, size_t capacity);
 
 HashMap *hm_create_with_capacity(size_t capacity);
 HashMap *hm_create();
+int hm_insert(HashMap *hm, ValueType type,  const char *key,  const char *value);
 int hm_rehash(HashMap *hm);
 
 void hm_destroy(HashMap *hm);
