@@ -1,16 +1,18 @@
+#include "key_value_storage/hashmap.h"
 #include <stdio.h>
 
-typedef struct obj_s {
-    int data;
-    struct obj_s* next;
-} obj_t;
-
-
 int main(void) {
-    
-    obj_t *top = NULL;
 
-    
+    HashMap *hm = hm_create_with_capacity(8);
+
+    hm_insert(hm, "key1", "test1");
+
+    const char *s = hm_get(hm, "key1");
+
+    for (size_t i = 0; s[i] != '\0'; i++)
+    {
+        printf("%c", s[i]);
+    }
     
     return 0;    
 }

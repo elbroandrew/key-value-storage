@@ -1,23 +1,22 @@
 #include <stdlib.h>
+#include <string.h>
 #ifndef HASHMAP_H
 #define HASHMAP_H
 
 #define HASH 5381
 #define HM_MAX_LOAD_FACTOR 0.75
 
+typedef struct Node_s {
+    char *key;
+    char *value;
+    struct Node_s *next;
+} Node;
 
 typedef struct HashMap_s {
     Node **buckets;
     size_t len;
     size_t capacity;
 } HashMap;
-
-
-typedef struct Node_s {
-    char *key;
-    char *value;
-    struct Node_s *next;
-} Node;
 
 
 unsigned long hash_djb2(const char *key);
