@@ -1,7 +1,4 @@
 #include "hashmap.h"
-#include <errno.h>
-#include <limits.h>
-#include <math.h>
 
 
 /* this is DJB2 hash alg implimentation */
@@ -50,7 +47,7 @@ void hm_destroy(HashMap *hm) {
         {
             next = cur_node->next;
             free(cur_node->key); // т.к strdup делает malloc.
-            free(cur_node->value.raw); // т.к strdup делает malloc.
+            free(cur_node->value); // т.к strdup делает malloc.
             free(cur_node);
             cur_node = next;
         }
@@ -59,18 +56,17 @@ void hm_destroy(HashMap *hm) {
     free(hm);
 };
 
-int hm_insert(HashMap *hm, const char *key,  const char *value) {
-    ValueType type = resolve_type(value);
+
+int hm_insert(HashMap *hm, const char *key, const char *value) {
     unsigned long index = get_index(key, hm->capacity);
     Node *cur_node = hm->buckets[index];
     while (cur_node != NULL)
     {
         if(strcmp(cur_node->key, key) == 0) {
-            char *new_raw = strdup(value);
-            if(!new_raw) return -1;
-            free(cur_node->value.raw);
-            cur_node->value.raw = new_raw;
-            cur_node->value.type = type;
+            char *new_str = strdup(value);
+            if(!new_str) return -1;
+            free(cur_node->value);
+            cur_node->value = new_str;
             return 0;
         }
         cur_node = cur_node->next;
@@ -83,8 +79,8 @@ int hm_insert(HashMap *hm, const char *key,  const char *value) {
         free(new_node);
         return -1;
     }
-    new_node->value.raw = strdup(value);
-    if(!new_node->value.raw) {
+    new_node->value = strdup(value);
+    if(!new_node->value) {
         free(new_node->key);
         free(new_node);
         return -1;
@@ -110,47 +106,45 @@ double load_factor(size_t len, size_t capacity) {
     return (double)len / capacity;
 };
 
-ValueType resolve_type(const char *value) {
-    ValueType type = VAL_STR;
-    if(parse_long(value) == 0) type = VAL_INT;
-    else if(parse_double(value) == 0) type = VAL_FLT;
-    
-    return type;
+const char *hm_get(HashMap *hm, const char *key) {
+    unsigned long index = get_index(key, hm->capacity);
+    Node *cur_node = hm->buckets[index];
+    while (cur_node != NULL)
+    {
+        if(strcmp(cur_node->key, key) == 0) {
+            return &cur_node->value;
+        }
+        cur_node = cur_node->next;
+    }
+
+    return NULL;
 };
 
-int parse_long(const char *value) {
-    char *endptr;
-    errno = 0;
-    long val = strtol(value, &endptr, 10);
-    
-    if(value == endptr) return -1; // не число
-    if((val == LONG_MAX || val == LONG_MIN) && errno == ERANGE) return -2; // переполнение
-    while (*endptr != '\0' && isspace((unsigned char)*endptr)) {
-        endptr++;
+int hm_remove(HashMap *hm, const char *key) {
+    unsigned long index = get_index(key, hm->capacity);
+    Node *cur_node = hm->buckets[index];
+    Node *prev_node = NULL;
+    while (cur_node != NULL)
+    {
+        if(strcmp(cur_node->key, key) == 0) {
+            if(!prev_node) {
+                hm->buckets[index] = cur_node->next;
+            }else{
+                prev_node->next = cur_node->next;
+            } 
+            free(cur_node->value);
+            free(cur_node->key);
+            free(cur_node);
+            hm->len--;
+            return 0;
+        }
+        prev_node = cur_node;
+        cur_node = cur_node->next;
     }
-    if(*endptr != '\0') return -3; // в строке есть лишние символы
 
-    return 0;
-}
-
-int parse_double(const char *value) {
-    char *endptr;
-    errno = 0;
-    double val = strtod(value, &endptr);
-    
-    if(value == endptr) return -1;
-    if((val == HUGE_VAL || val == -HUGE_VAL) && errno == ERANGE) return -2;
-    while (*endptr != '\0' && isspace((unsigned char)*endptr)) {
-        endptr++;
-    }
-    if(*endptr != '\0') return -3;
-
-    return 0;
-}
-
-Value *hm_get(HashMap *hm, const char *key) {
-    
+    return -1;  //не нашел ключ
 };
+
 
 int hm_rehash(HashMap *hm) {
     Node **old_buckets = hm->buckets;
