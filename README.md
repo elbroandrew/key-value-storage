@@ -24,3 +24,9 @@ run tests:
 - `cd /c/User/..../key_value_storage`
 
 - `mingw32-make test`
+
+for CLI:
+
+`SET <type> <key> <value>`  example: `SET INT age 10` or `SET FLT weight 5.5` or `SET STR name Andrew`
+
+`GET <key>` example `GET age` or `GET name`
